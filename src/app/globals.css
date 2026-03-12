@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #7c3aed; /* purple-600 */
+  --color-primary-light: #a78bfa; /* purple-400 */
+  --color-accent: #3b82f6; /* blue-500 */
+  
+  --color-background-light: #ffffff;
+  --color-foreground-light: #171717;
+  
+  --color-background-dark: #0f172a; /* slate-900 */
+  --color-foreground-dark: #f8fafc; /* slate-50 */
+
+  --background-image-radial: radial-gradient(circle at center, var(--tw-gradient-from) 0%, var(--tw-gradient-to) 100%);
+}
+
+@layer base {
+  :root {
+    --background: #ffffff;
+    --foreground: #171717;
+    --card: #ffffff;
+    --card-foreground: #171717;
+    --border: #e2e8f0;
+  }
+
+  [data-theme='dark'] {
+    --background: #0f172a;
+    --foreground: #f8fafc;
+    --card: #1e293b;
+    --card-foreground: #f8fafc;
+    --border: #334155;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+  
+  .glass-dark {
+    @apply bg-slate-900/40 backdrop-blur-md border border-slate-700/50;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-linear-to-r from-primary to-accent;
+  }
+}
